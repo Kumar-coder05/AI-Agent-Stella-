@@ -1,0 +1,47 @@
+{
+  "name": "stella-desktop",
+  "version": "1.0.0",
+  "description": "STELLA — Intelligence that feels natural. Native desktop wrapper sharing the React web frontend.",
+  "main": "src/main.js",
+  "author": "STELLA",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron .",
+    "start": "electron .",
+    "build:frontend": "npm --prefix ../frontend run build",
+    "package": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "ai.stella.assistant",
+    "productName": "STELLA",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      {
+        "from": "../frontend/dist",
+        "to": "frontend-dist"
+      }
+    ],
+    "win": {
+      "target": ["nsis"],
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": ["dmg"],
+      "icon": "assets/icon.png",
+      "category": "public.app-category.productivity"
+    },
+    "linux": {
+      "target": ["AppImage"],
+      "icon": "assets/icon.png",
+      "category": "Utility"
+    }
+  }
+}

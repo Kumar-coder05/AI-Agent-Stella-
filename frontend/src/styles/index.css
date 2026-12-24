@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #080A12;
+  --color-navy: #101426;
+  --color-violet: #8B5CF6;
+  --color-neon-blue: #38BDF8;
+  --color-lavender: #C4B5FD;
+  --color-stella-white: #F8FAFC;
+  --color-stella-muted: #94A3B8;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-base: #080A12;
+  --bg-elevated: #0E1220;
+  --bg-surface: rgba(16, 20, 38, 0.72);
+  --bg-surface-strong: rgba(16, 20, 38, 0.90);
+  --bg-glass: rgba(255, 255, 255, 0.035);
+  --bg-glass-hover: rgba(255, 255, 255, 0.065);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-accent: rgba(139, 92, 246, 0.38);
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --accent-violet: #8B5CF6;
+  --accent-blue: #38BDF8;
+  --accent-lavender: #C4B5FD;
+  --shadow-glass: 0 20px 60px rgba(0, 0, 0, 0.45);
+  --glow-violet: rgba(139, 92, 246, 0.18);
+  --glow-blue: rgba(56, 189, 248, 0.14);
+}
+
+html.light {
+  color-scheme: light;
+  --bg-base: #F6F7FB;
+  --bg-elevated: #FFFFFF;
+  --bg-surface: rgba(255, 255, 255, 0.80);
+  --bg-surface-strong: rgba(255, 255, 255, 0.95);
+  --bg-glass: rgba(15, 23, 42, 0.03);
+  --bg-glass-hover: rgba(15, 23, 42, 0.06);
+  --border-subtle: rgba(15, 23, 42, 0.10);
+  --border-accent: rgba(124, 58, 237, 0.34);
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --accent-violet: #7C3AED;
+  --accent-blue: #0284C7;
+  --accent-lavender: #6D28D9;
+  --shadow-glass: 0 18px 45px rgba(15, 23, 42, 0.08);
+  --glow-violet: rgba(124, 58, 237, 0.12);
+  --glow-blue: rgba(2, 132, 199, 0.10);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  overflow: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fine grain texture overlay */
+.stella-grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Animated ambient mesh background */
+.stella-mesh {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 15%, var(--glow-violet), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 85% 20%, var(--glow-blue), transparent 62%),
+    radial-gradient(ellipse 50% 45% at 50% 90%, rgba(139, 92, 246, 0.10), transparent 65%);
+}
+
+html.light .stella-mesh {
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 15%, rgba(124, 58, 237, 0.09), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 85% 20%, rgba(14, 165, 233, 0.09), transparent 62%),
+    radial-gradient(ellipse 50% 45% at 50% 92%, rgba(167, 139, 250, 0.10), transparent 65%);
+}
+
+.glass-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-card {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-card:hover {
+  background: var(--bg-glass-hover);
+  border-color: var(--border-accent);
+}
+
+.gradient-border {
+  position: relative;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+
+.gradient-border::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.45), rgba(56, 189, 248, 0.35), rgba(196, 181, 253, 0.15));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.stella-gradient-text {
+  background: linear-gradient(135deg, #C4B5FD 0%, #8B5CF6 48%, #38BDF8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Electron drag region helpers */
+.app-drag-region {
+  -webkit-app-region: drag;
+}
+.app-no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.24);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.45);
+}
+
+/* Optimized CSS Orb keyframes */
+@keyframes stella-float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-7px) scale(1.025); }
+}
+
+@keyframes stella-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes stella-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes stella-pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+
+@keyframes stella-drift {
+  0%, 100% { transform: translate(0, 0); opacity: 0.25; }
+  50% { transform: translate(12px, -18px); opacity: 0.65; }
+}
+
+.animate-stella-float { animation: stella-float 4.8s ease-in-out infinite; }
+.animate-stella-spin { animation: stella-spin-slow 12s linear infinite; }
+.animate-stella-spin-fast { animation: stella-spin-slow 2.8s linear infinite; }
+.animate-stella-spin-reverse { animation: stella-spin-reverse 8s linear infinite; }
+.animate-stella-pulse-ring { animation: stella-pulse-ring 1.8s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stella-float,
+  .animate-stella-spin,
+  .animate-stella-spin-fast,
+  .animate-stella-spin-reverse,
+  .animate-stella-pulse-ring {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Markdown prose polish inside chat */
+.stella-prose p { margin: 0.5rem 0; line-height: 1.65; }
+.stella-prose p:first-child { margin-top: 0; }
+.stella-prose p:last-child { margin-bottom: 0; }
+.stella-prose ul, .stella-prose ol { margin: 0.5rem 0; padding-left: 1.35rem; }
+.stella-prose ul { list-style: disc; }
+.stella-prose ol { list-style: decimal; }
+.stella-prose li { margin: 0.2rem 0; line-height: 1.6; }
+.stella-prose h1, .stella-prose h2, .stella-prose h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0.9rem 0 0.4rem;
+  line-height: 1.3;
+}
+.stella-prose h1 { font-size: 1.25rem; }
+.stella-prose h2 { font-size: 1.1rem; }
+.stella-prose h3 { font-size: 1rem; }
+.stella-prose a { color: var(--accent-blue); text-decoration: underline; text-underline-offset: 2px; }
+.stella-prose blockquote {
+  border-left: 3px solid var(--accent-violet);
+  padding-left: 0.85rem;
+  margin: 0.65rem 0;
+  color: var(--text-muted);
+}
+.stella-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.7rem 0;
+  font-size: 0.875rem;
+}
+.stella-prose th, .stella-prose td {
+  border: 1px solid var(--border-subtle);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+.stella-prose th {
+  background: var(--bg-glass);
+  font-weight: 600;
+}
+.stella-prose code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: rgba(139, 92, 246, 0.14);
+  color: #C4B5FD;
+  padding: 0.12rem 0.38rem;
+  border-radius: 0.35rem;
+}
+html.light .stella-prose code:not(pre code) {
+  color: #6D28D9;
+  background: rgba(124, 58, 237, 0.10);
+}
